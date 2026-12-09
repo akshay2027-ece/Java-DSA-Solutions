@@ -1,0 +1,19 @@
+class Solution {
+    public int wateringPlants(int[] plants, int capacity) {
+        int noOfSteps = 0;
+        int i = 0;
+        int can = capacity;
+        while(i<plants.length){
+            if(can>=plants[i]){
+                can = can-plants[i];
+                ++noOfSteps;
+                ++i;
+            }else{
+                can = capacity;
+                noOfSteps = noOfSteps + i*2;
+
+            }
+        }
+        return noOfSteps;
+    }
+}
